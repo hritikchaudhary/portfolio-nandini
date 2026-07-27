@@ -44,18 +44,20 @@
   addEventListener('scroll',function(){if(!queued){queued=true;requestAnimationFrame(paint)}},{passive:true});addEventListener('resize',paint);paint();
   document.querySelectorAll('[data-year]').forEach(function(el){el.textContent=new Date().getFullYear()});
 
-  /* Easter egg: a quiet digital pet, opened by typing "unicorn"
-     or tapping the brand five times. */
-  var typed='',brandTaps=0,brandTimer,pet;
-  addEventListener('keydown',function(e){if(e.key==='Escape'){closePet();return}if(e.metaKey||e.ctrlKey||e.altKey)return;typed=(typed+e.key.toLowerCase()).slice(-7);if(typed==='unicorn')openPet()});
-  document.querySelectorAll('.brand').forEach(function(brand){brand.addEventListener('click',function(e){brandTaps++;clearTimeout(brandTimer);brandTimer=setTimeout(function(){brandTaps=0},1800);if(brandTaps>=5){e.preventDefault();brandTaps=0;openPet()}})});
-  function loadPet(){try{return JSON.parse(localStorage.getItem('nandini-unicorn-pet'))||{energy:72,curiosity:64,trust:58}}catch(e){return{energy:72,curiosity:64,trust:58}}}
-  function savePet(state){try{localStorage.setItem('nandini-unicorn-pet',JSON.stringify(state))}catch(e){}}
-  function clamp(n){return Math.max(0,Math.min(100,n))}
-  function makePet(){pet=document.createElement('aside');pet.className='unicorn-pet';pet.hidden=true;pet.setAttribute('aria-labelledby','pet-title');pet.innerHTML='<div class="pet-head"><div><p class="kicker">A small hypothesis</p><h2 id="pet-title">Meet Aster</h2></div><button class="pet-close" type="button" aria-label="Hide Aster">×</button></div><div class="pet-scene"><svg class="pet-unicorn" viewBox="0 0 180 150" aria-label="Aster, a line-drawn unicorn"><path d="M38 102C42 72 64 57 94 61C118 64 133 80 137 103"/><path d="M103 64C108 43 124 31 145 35C158 38 164 48 159 58C154 68 140 69 126 65"/><path d="M133 35L139 13L148 37"/><path d="M116 39L109 27L124 33"/><path d="M51 91L43 132M76 102L72 134M119 101L124 134M137 99L145 130"/><path d="M40 77C22 68 20 52 31 43C26 61 38 64 49 64"/><path d="M38 102C68 111 108 111 137 103"/><circle class="pet-eye" cx="148" cy="47" r="2.5"/></svg><p class="pet-message"><strong>Curious, cautiously.</strong>Aster is waiting for one good question.</p></div><div class="pet-meters"><div class="pet-meter" data-meter="energy"><span>Energy</span><i></i><b></b></div><div class="pet-meter" data-meter="curiosity"><span>Curiosity</span><i></i><b></b></div><div class="pet-meter" data-meter="trust"><span>Trust</span><i></i><b></b></div></div><div class="pet-actions"><button type="button" data-action="evidence">Feed evidence</button><button type="button" data-action="explore">Explore</button><button type="button" data-action="rest">Rest</button></div>';document.body.appendChild(pet);pet.querySelector('.pet-close').addEventListener('click',closePet);pet.querySelectorAll('[data-action]').forEach(function(button){button.addEventListener('click',function(){care(button.dataset.action)})})}
-  function openPet(){if(!pet)makePet();pet.hidden=false;renderPet(loadPet())}
-  function closePet(){if(pet)pet.hidden=true}
-  function renderPet(state,message){['energy','curiosity','trust'].forEach(function(key){var row=pet.querySelector('[data-meter="'+key+'"]');row.style.setProperty('--value',state[key]+'%');row.querySelector('b').textContent=state[key]});if(message)pet.querySelector('.pet-message').innerHTML=message;var art=pet.querySelector('.pet-unicorn');art.classList.remove('is-reacting');void art.offsetWidth;art.classList.add('is-reacting')}
-  function care(action){var state=loadPet(),message;if(action==='evidence'){state.curiosity=clamp(state.curiosity+14);state.trust=clamp(state.trust+8);state.energy=clamp(state.energy-4);message='<strong>That changes the prior.</strong>Aster has one fewer assumption to carry.'}else if(action==='explore'){state.curiosity=clamp(state.curiosity+9);state.energy=clamp(state.energy-9);state.trust=clamp(state.trust+3);message='<strong>A useful unknown appeared.</strong>Aster would like to look closer.'}else{state.energy=clamp(state.energy+18);state.curiosity=clamp(state.curiosity-2);message='<strong>Rest is part of the method.</strong>Aster will return with a clearer head.'}savePet(state);renderPet(state,message)}
-  if(location.hash==='#aster')openPet();
+  /* Always-present pixel pet. Drag or tap to play; after a short pause it
+     resumes wandering along the edge of the page. */
+  var pixelPet=document.createElement('button');
+  pixelPet.type='button';pixelPet.className='pixel-unicorn is-walking';pixelPet.setAttribute('aria-label','Pixel unicorn — drag or tap to play');
+  pixelPet.innerHTML='<svg viewBox="0 0 26 21" aria-hidden="true"><g fill="currentColor"><rect x="6" y="8" width="11" height="7"/><rect x="15" y="5" width="7" height="7"/><rect x="19" y="3" width="2" height="2"/><rect x="20" y="1" width="1" height="2"/><rect x="7" y="15" width="2" height="4"/><rect x="14" y="15" width="2" height="4"/><rect x="4" y="9" width="2" height="2"/><rect x="2" y="7" width="2" height="2"/><rect x="17" y="12" width="2" height="3"/></g><rect x="20" y="7" width="1" height="1" fill="var(--paper)"/><rect x="9" y="10" width="5" height="2" fill="var(--teal2)"/></svg><span class="pixel-heart" aria-hidden="true">♥</span>';
+  document.body.appendChild(pixelPet);
+  var petX=24,petDir=1,petLast=performance.now(),petPauseUntil=0,petDragging=false,petReduced=reduced,petRaf;
+  function petBounds(){return Math.max(0,innerWidth-pixelPet.offsetWidth)}
+  function placePet(){pixelPet.style.setProperty('--pet-x',petX.toFixed(1)+'px');pixelPet.classList.toggle('is-left',petDir<0)}
+  function delightPet(){pixelPet.classList.remove('is-playing');void pixelPet.offsetWidth;pixelPet.classList.add('is-playing');pixelPet.classList.remove('is-walking');petPauseUntil=performance.now()+2400}
+  pixelPet.addEventListener('pointerdown',function(e){e.preventDefault();petDragging=true;pixelPet.setPointerCapture(e.pointerId);petX=Math.max(0,Math.min(petBounds(),e.clientX-pixelPet.offsetWidth/2));placePet();delightPet()});
+  pixelPet.addEventListener('pointermove',function(e){if(!petDragging)return;var next=Math.max(0,Math.min(petBounds(),e.clientX-pixelPet.offsetWidth/2));petDir=next<petX?-1:1;petX=next;placePet()});
+  pixelPet.addEventListener('pointerup',function(e){petDragging=false;pixelPet.releasePointerCapture(e.pointerId);petPauseUntil=performance.now()+2400});
+  pixelPet.addEventListener('keydown',function(e){if(e.code==='Space'||e.code==='Enter'){e.preventDefault();delightPet()}});
+  function petWalk(now){var dt=Math.min(40,now-petLast);petLast=now;if(!petReduced&&!petDragging&&now>petPauseUntil){pixelPet.classList.add('is-walking');pixelPet.classList.remove('is-playing');petX+=petDir*.025*dt;var max=petBounds();if(petX>=max){petX=max;petDir=-1}else if(petX<=0){petX=0;petDir=1}placePet()}petRaf=requestAnimationFrame(petWalk)}
+  placePet();petRaf=requestAnimationFrame(petWalk);
 })();
