@@ -44,20 +44,30 @@
   addEventListener('scroll',function(){if(!queued){queued=true;requestAnimationFrame(paint)}},{passive:true});addEventListener('resize',paint);paint();
   document.querySelectorAll('[data-year]').forEach(function(el){el.textContent=new Date().getFullYear()});
 
-  /* Always-present pixel pet. Drag or tap to play; after a short pause it
-     resumes wandering along the edge of the page. */
+  /* A quiet pixel companion: it wanders, rests, notices sections and can be
+     dragged. Five quick taps say goodbye for the rest of this tab's visit. */
+  var petAway=false,returnTaps=[];
+  try{petAway=sessionStorage.getItem('nandini-pet-away')==='1'}catch(e){}
+  if(petAway){
+    document.querySelectorAll('.brand').forEach(function(brand){brand.addEventListener('click',function(e){var now=Date.now();returnTaps=returnTaps.filter(function(t){return now-t<4000});returnTaps.push(now);e.preventDefault();if(returnTaps.length<5)return;try{sessionStorage.removeItem('nandini-pet-away')}catch(err){}location.reload()})});
+    return;
+  }
   var pixelPet=document.createElement('button');
-  pixelPet.type='button';pixelPet.className='pixel-unicorn is-walking';pixelPet.setAttribute('aria-label','Pixel unicorn — drag or tap to play');
-  pixelPet.innerHTML='<svg viewBox="0 0 26 21" aria-hidden="true"><g fill="currentColor"><rect x="6" y="8" width="11" height="7"/><rect x="15" y="5" width="7" height="7"/><rect x="19" y="3" width="2" height="2"/><rect x="20" y="1" width="1" height="2"/><rect x="7" y="15" width="2" height="4"/><rect x="14" y="15" width="2" height="4"/><rect x="4" y="9" width="2" height="2"/><rect x="2" y="7" width="2" height="2"/><rect x="17" y="12" width="2" height="3"/></g><rect x="20" y="7" width="1" height="1" fill="var(--paper)"/><rect x="9" y="10" width="5" height="2" fill="var(--teal2)"/></svg><span class="pixel-heart" aria-hidden="true">♥</span>';
+  pixelPet.type='button';pixelPet.className='pixel-unicorn is-walking';pixelPet.setAttribute('aria-label','Pixel unicorn. Drag or tap to play; tap five times quickly to say goodbye.');
+  pixelPet.innerHTML='<span class="pet-thought" aria-hidden="true">•</span><svg viewBox="0 0 26 21" aria-hidden="true"><g fill="currentColor"><rect x="6" y="8" width="11" height="7"/><rect x="15" y="5" width="7" height="7"/><rect x="19" y="3" width="2" height="2"/><rect x="20" y="1" width="1" height="2"/><rect x="7" y="15" width="2" height="4"/><rect x="14" y="15" width="2" height="4"/><rect x="4" y="9" width="2" height="2"/><rect x="2" y="7" width="2" height="2"/><rect x="17" y="12" width="2" height="3"/></g><rect x="20" y="7" width="1" height="1" fill="#fcfbf7"/><rect x="9" y="10" width="5" height="2" fill="#12a18f"/></svg><span class="pixel-heart" aria-hidden="true">♥</span>';
   document.body.appendChild(pixelPet);
-  var petX=24,petDir=1,petLast=performance.now(),petPauseUntil=0,petDragging=false,petReduced=reduced,petRaf;
+  var petX=24,petTarget=null,petDir=1,petLast=performance.now(),petPauseUntil=0,petRestAt=performance.now()+14000,petDragging=false,petReduced=reduced,petRaf,petDownX=0,petTapTimes=[];
   function petBounds(){return Math.max(0,innerWidth-pixelPet.offsetWidth)}
   function placePet(){pixelPet.style.setProperty('--pet-x',petX.toFixed(1)+'px');pixelPet.classList.toggle('is-left',petDir<0)}
-  function delightPet(){pixelPet.classList.remove('is-playing');void pixelPet.offsetWidth;pixelPet.classList.add('is-playing');pixelPet.classList.remove('is-walking');petPauseUntil=performance.now()+2400}
-  pixelPet.addEventListener('pointerdown',function(e){e.preventDefault();petDragging=true;pixelPet.setPointerCapture(e.pointerId);petX=Math.max(0,Math.min(petBounds(),e.clientX-pixelPet.offsetWidth/2));placePet();delightPet()});
+  function setMood(mark){var thought=pixelPet.querySelector('.pet-thought');thought.textContent=mark;pixelPet.classList.remove('is-noticing');void pixelPet.offsetWidth;pixelPet.classList.add('is-noticing')}
+  function delightPet(){pixelPet.classList.remove('is-playing','is-resting');void pixelPet.offsetWidth;pixelPet.classList.add('is-playing');pixelPet.classList.remove('is-walking');petPauseUntil=performance.now()+2400;setMood('♥')}
+  function countTap(){var now=Date.now();petTapTimes=petTapTimes.filter(function(t){return now-t<4000});petTapTimes.push(now);if(petTapTimes.length<5)return;pixelPet.classList.add('is-leaving');pixelPet.setAttribute('aria-label','Pixel unicorn has wandered away');try{sessionStorage.setItem('nandini-pet-away','1')}catch(e){}setTimeout(function(){cancelAnimationFrame(petRaf);pixelPet.remove()},650)}
+  pixelPet.addEventListener('pointerdown',function(e){e.preventDefault();petDragging=true;petDownX=e.clientX;pixelPet.setPointerCapture(e.pointerId);petX=Math.max(0,Math.min(petBounds(),e.clientX-pixelPet.offsetWidth/2));petTarget=null;placePet()});
   pixelPet.addEventListener('pointermove',function(e){if(!petDragging)return;var next=Math.max(0,Math.min(petBounds(),e.clientX-pixelPet.offsetWidth/2));petDir=next<petX?-1:1;petX=next;placePet()});
-  pixelPet.addEventListener('pointerup',function(e){petDragging=false;pixelPet.releasePointerCapture(e.pointerId);petPauseUntil=performance.now()+2400});
-  pixelPet.addEventListener('keydown',function(e){if(e.code==='Space'||e.code==='Enter'){e.preventDefault();delightPet()}});
-  function petWalk(now){var dt=Math.min(40,now-petLast);petLast=now;if(!petReduced&&!petDragging&&now>petPauseUntil){pixelPet.classList.add('is-walking');pixelPet.classList.remove('is-playing');petX+=petDir*.025*dt;var max=petBounds();if(petX>=max){petX=max;petDir=-1}else if(petX<=0){petX=0;petDir=1}placePet()}petRaf=requestAnimationFrame(petWalk)}
+  pixelPet.addEventListener('pointerup',function(e){petDragging=false;pixelPet.releasePointerCapture(e.pointerId);if(Math.abs(e.clientX-petDownX)<7){countTap();delightPet()}else petPauseUntil=performance.now()+1800});
+  pixelPet.addEventListener('keydown',function(e){if(e.code==='Space'||e.code==='Enter'){e.preventDefault();countTap();delightPet()}});
+  document.addEventListener('pointerdown',function(e){if(petReduced||e.target!==document.body)return;petTarget=Math.max(0,Math.min(petBounds(),e.clientX-pixelPet.offsetWidth/2));petDir=petTarget<petX?-1:1;pixelPet.classList.remove('is-resting');petPauseUntil=0});
+  if('IntersectionObserver' in window){var petSections=document.querySelectorAll('.station,.case-section,.contact');var petObserver=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(!entry.isIntersecting)return;var text=(entry.id+' '+entry.textContent).toLowerCase(),mark=text.indexOf('contact')>-1||text.indexOf('talk')>-1?'♥':text.indexOf('research')>-1||text.indexOf('problem')>-1?'?':text.indexOf('impact')>-1||text.indexOf('result')>-1?'✦':'•';setMood(mark)})},{rootMargin:'-35% 0px -50% 0px'});petSections.forEach(function(section){petObserver.observe(section)})}
+  function petWalk(now){var dt=Math.min(40,now-petLast);petLast=now;if(!petReduced&&!petDragging&&now>petPauseUntil){if(now>petRestAt){pixelPet.classList.add('is-resting');pixelPet.classList.remove('is-walking','is-playing');petPauseUntil=now+4200;petRestAt=now+18000+Math.random()*9000;setMood('z');}else{pixelPet.classList.add('is-walking');pixelPet.classList.remove('is-playing','is-resting');var speed=petTarget===null ? .025 : .06;petX+=petDir*speed*dt;var max=petBounds();if(petTarget!==null&&Math.abs(petX-petTarget)<3){petX=petTarget;petTarget=null;petPauseUntil=now+1800;setMood('•')}else if(petX>=max){petX=max;petDir=-1}else if(petX<=0){petX=0;petDir=1}placePet()}}petRaf=requestAnimationFrame(petWalk)}
   placePet();petRaf=requestAnimationFrame(petWalk);
 })();
