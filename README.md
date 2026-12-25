@@ -2,7 +2,7 @@
 
 The source for [nandini.cc](https://nandini.cc), a fast, accessible portfolio for product manager Nandini Chaudhary.
 
-The portfolio presents Nandini as a product manager whose work transfers across domains. Financial services is her current context, not the boundary of her experience or positioning.
+The portfolio presents Nandini as a product manager whose work transfers across domains. Her experience spans financial services, hiring technology, and healthcare research.
 
 ## Project principles
 
@@ -114,7 +114,7 @@ The résumé currently includes `nandini.cc`. After editing the TeX source:
 
 ```bash
 cd "/Users/hritik/Library/Mobile Documents/com~apple~CloudDocs/Resumes"
-pdflatex -interaction=nonstopmode -halt-on-error Nandini_Resume.tex
+tectonic Nandini_Resume.tex
 cp Nandini_Resume.pdf "/Users/hritik/Workspace/portfolio-nandini/assets/Nandini-Chaudhary-Resume.pdf"
 ```
 

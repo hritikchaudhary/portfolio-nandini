@@ -4,7 +4,7 @@ This file applies to the entire repository. Read `README.md` before making chang
 
 ## Product intent
 
-This is Nandini Chaudhary's product-manager portfolio. Do not position her as only a fintech PM. Financial services is her current work context; the portfolio should demonstrate transferable product skills across research, zero-to-one strategy, systems thinking, delivery, and consumer or B2B products.
+This is Nandini Chaudhary's product-manager portfolio. Do not position her as only a fintech PM. Financial services is part of her experience and the portfolio should demonstrate transferable product skills across research, zero-to-one strategy, systems thinking, delivery, and consumer or B2B products.
 
 Recruiter access is the primary UX requirement. Work, About, contact information, case-study navigation, and the résumé must remain direct and obvious.
 
