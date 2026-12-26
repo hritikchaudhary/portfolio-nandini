@@ -1,0 +1,73 @@
+/* Shared exploration layout. Portfolio typography, navigation and prose live in site.css. */
+.exploration main, .exploration a, .prototype input { scroll-margin-top: 88px }
+.exploration .kicker, .exploration .eyebrow { color: var(--teal) }
+.exploration { position: relative }
+.exploration .footer { color: var(--ink2); padding-bottom: calc(5rem + env(safe-area-inset-bottom)) }
+.exploration .pixel-unicorn { position: absolute }
+.exploration .prose p a { color: var(--teal); text-underline-offset: .2em }
+.exploration .button { min-height: 44px; line-height: 1.4 }
+.brief {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: center;
+  padding: clamp(3rem, 6vw, 5rem) 0;
+}
+.brief h1 {
+  margin: 1.3rem 0;
+  font-size: clamp(3.5rem, 6.7vw, 5.8rem);
+  line-height: .95;
+  letter-spacing: -.065em;
+  text-wrap: balance;
+}
+.brief em { font-family: Georgia, serif; color: var(--teal); font-weight: 400 }
+.intro { color: var(--ink2); font-size: clamp(1.1rem, 1.7vw, 1.35rem); line-height: 1.45; max-width: 40ch }
+.disclosure { color: var(--ink2); margin-top: 1.3rem; font-size: .88rem }
+.journey { border-top: 1px solid var(--rule); padding: 2rem 0 3rem }
+.journey ol { display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; margin-top: 1.5rem }
+.journey li { position: relative; padding: 1.4rem 1rem 0 0; font-size: .94rem; color: var(--ink2) }
+.journey strong { display: block; color: var(--ink); font-size: 1.1rem; letter-spacing: -.02em }
+.journey li::before, .journey li::after { content: ""; position: absolute; top: 0; left: 0; background: var(--teal) }
+.journey li:not(:last-child)::before { width: 100%; height: 1px }
+.journey li::after { width: 13px; height: 13px; top: -6px; border: 3px solid var(--teal); border-radius: 50% }
+.journey li:not(:last-child)::after { background: var(--paper) }
+
+/* Loopfern ticket. Replace this block and the figure together for a different decision. */
+.prototype {
+  padding: clamp(1rem, 2.5vw, 2rem);
+  background: radial-gradient(#0b6e6229 1px, transparent 1px) 0 0 / 12px 12px var(--tint);
+  border: 1px solid #bddbd4;
+  border-radius: 18px;
+  text-align: center;
+}
+.prototype fieldset { position: relative; min-width: 0; border: 0; margin: 1rem auto 0; padding: 0; max-width: 340px }
+.prototype legend, .prototype input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+.prototype label {
+  display: inline-grid;
+  place-items: center;
+  width: 47%;
+  border-radius: 30px;
+  min-height: 44px;
+  font-size: .92rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--paper);
+}
+.prototype input:checked + label { background: var(--teal); color: white }
+.prototype input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 3px }
+.ticket { text-align: left; margin-top: 1.25rem; background: var(--card); border-radius: 14px; box-shadow: 0 6px 18px #0b473119 }
+.ticket-head { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; justify-content: space-between; padding: 1rem 1.2rem 0 }
+.ticket strong { display: block; font-size: 1.2rem; letter-spacing: -.035em; line-height: 1.25 }
+.ticket svg, .ticket .result strong { color: var(--teal) }
+.ticket-body { padding: 1rem 1.2rem }
+.ticket p { font-size: .92rem; color: var(--ink2); line-height: 1.4; margin: .25rem 0 }
+.result { border-top: 1px dashed var(--rule) }
+#verified:checked ~ .ticket .unsure, #unknown:checked ~ .ticket .yes { display: none }
+@media (max-width: 800px) {
+  .brief, .journey ol { grid-template-columns: 1fr }
+  .brief h1 { font-size: clamp(3rem, 12vw, 4.5rem) }
+  .journey li { padding: 0 0 1.4rem 1.7rem }
+  .journey li:last-child { padding-bottom: 0 }
+  .journey li:not(:last-child)::before { width: 1px; height: 100%; top: 14px; left: 6px }
+  .journey li::after { top: 8px }
+}

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Loopfern · Missed connections — Nandini Chaudhary</title>
+  <meta name="description" content="An independent product exploration for Loopfern, a fictional rail app. Can a delayed passenger tell which train to take next?">
+  <link rel="stylesheet" href="../assets/site.css?v=10">
+  <link rel="stylesheet" href="../assets/explorations.css?v=1">
+  <script src="../assets/site.js?v=10" defer></script>
+</head>
+<body class="exploration">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <header class="site-head">
+    <a class="brand" href="../index.html">Nandini Chaudhary</a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../about.html">About</a>
+      <a class="resume" href="../assets/Nandini-Chaudhary-Resume.pdf" download>Résumé ↓</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <!-- Brief and proposed interface -->
+    <div class="brief">
+      <header>
+        <p class="eyebrow">Independent product exploration</p>
+        <h1>Which train can I take <em>now?</em></h1>
+        <p class="intro">Loopfern is a fictional rail booking app. When a delay costs you a connection, could your ticket show which departure you can board next?</p>
+        <p class="disclosure">Fictional concept · Unaffiliated with any company. This work hasn’t shipped.</p>
+      </header>
+      <figure class="prototype">
+        <figcaption class="kicker">Ticket wireframe · Try both states</figcaption>
+        <fieldset>
+          <legend>Ticket check</legend>
+          <input type="radio" name="check" id="verified" checked>
+          <label for="verified">Confirmed</label>
+          <input type="radio" name="check" id="unknown">
+          <label for="unknown">Uncertain</label>
+          <div class="ticket" aria-live="polite" aria-atomic="true">
+            <div class="ticket-head">
+              <strong>Loopfern</strong><span class="kicker">Advance · Single</span>
+            </div>
+            <svg viewBox="0 0 360 96" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round">
+              <path d="M0 73 Q55 18 111 60 T220 50 T360 47 V96 H0Z" fill="#c4e5dc" stroke="none"/>
+              <path d="M0 45 Q54 87 118 43 T234 45 T360 24 V96 H0Z" fill="#98cfc3" stroke="none"/>
+              <circle cx="268" cy="23" r="16" fill="#fcfbf7" stroke="none"/>
+              <path d="M0 85H360M35 85V16h45l-9 7H42m-7-7L0 8m80 8 280-6M215 47l-19-18 26-15" stroke-width="2"/>
+              <path d="M0 48h247q24 0 42 12l21 14q6 7-8 7H0" fill="#fcfbf7" stroke-width="2"/>
+              <path d="M0 69h274l24 12H0M251 52h9q15 2 32 15h-23Z" fill="currentColor"/>
+              <path d="M0 59h86m32 0h106" stroke-width="9" stroke-dasharray="13 5"/>
+              <path d="M91 80V52h20v28m-10-28v28M230 80V52h14v28" fill="#e2f1ee" stroke-width="2"/>
+              <path d="M0 83H69m55 0h60m63 0h37" stroke-width="4"/>
+            </svg>
+            <div class="ticket-body">
+              <p>14:05 connection missed</p>
+              <strong>Elm Junction → Bay End</strong>
+            </div>
+            <div class="ticket-body result yes">
+              <strong>14:32 · Fern Rail</strong>
+              <p>Your ticket is valid on this train. Your seat reservation won’t carry over.</p>
+            </div>
+            <div class="ticket-body result unsure">
+              <strong>Check with station staff</strong>
+              <p>We can’t verify this route. Show your original ticket before boarding.</p>
+            </div>
+          </div>
+        </fieldset>
+      </figure>
+    </div>
+
+    <!-- Journey -->
+    <section class="journey">
+      <h2 class="kicker">Passenger journey · Proposed flow</h2>
+      <ol>
+        <li><strong>Arrive late</strong>The booked train has left.</li>
+        <li><strong>Open the ticket</strong>Check the missed leg.</li>
+        <li><strong>Check eligibility</strong>Match route, fare and operator.</li>
+        <li><strong>Continue safely</strong>Board or ask for help.</li>
+      </ol>
+    </section>
+
+    <!-- Evidence and reasoning -->
+    <section class="case-section">
+      <h2>Public evidence</h2>
+      <div class="prose">
+        <p>In Great Britain, a delay can entitle a passenger to continue on a later service. An Advance fare still limits the operator, and a reserved seat doesn’t transfer. The earliest departure on the board may be the wrong one.</p>
+        <p><a href="https://www.nationalrail.co.uk/travel-information/changing-trains/">National Rail · Changing trains</a> · Reviewed <time datetime="2026-12-26">26 Dec 2026</time></p>
+      </div>
+    </section>
+    <section class="case-section">
+      <h2>Problem hypothesis</h2>
+      <div class="prose">
+        <p>Passengers who see a departure time without a clear ticket decision may buy another ticket unnecessarily. Loopfern could prevent a duplicate purchase by answering the question inside the original booking.</p>
+        <p><strong>Assumptions.</strong> Passengers reopen the ticket during disruption. Loopfern can verify a missed transfer and obtain authoritative fare and service data. I’d test the first assumption with a station walkthrough and the second with a rail partner.</p>
+      </div>
+    </section>
+    <!-- Scope and failure modes -->
+    <section class="case-section">
+      <h2>What to build first</h2>
+      <div class="prose">
+        <p><strong>MVP.</strong> Start with a single through booking on one operator. Once the missed connection is confirmed, show the next verified service on the ticket. Keep the original barcode accessible in both states.</p>
+        <p><strong>Tradeoff.</strong> Leave split tickets, rerouting and new seat reservations for later. Fewer people get an answer, but each recommendation can be checked against one set of rules.</p>
+        <p><strong>Edge cases.</strong> Withdraw the recommendation if the feed goes stale or the replacement is cancelled. If the last train has left, show the operator’s assistance route immediately.</p>
+      </div>
+    </section>
+    <!-- Validation -->
+    <section class="case-section">
+      <h2>How to test it</h2>
+      <div class="prose">
+        <p>Randomly assign travellers to a standard departures list or the proposed ticket in a simulated delay. Put an ineligible train first. Repeat with missing data to see whether the design encourages guessing.</p>
+        <p><strong>Primary metric.</strong> Share of all verified scenarios where the traveller selects the correct train without buying another ticket. Count timeouts as failures.</p>
+        <p><strong>Decision.</strong> Advance to a supervised pilot only if correct choices improve and unsafe boarding decisions don’t increase in either scenario. Review every mistaken recommendation with the operator first.</p>
+      </div>
+    </section>
+    <section class="case-section">
+      <h2>Related work</h2>
+      <div class="prose">
+        <p>For a real example of translating policy and operational constraints into product requirements, see my case study.</p>
+        <div class="actions">
+          <a class="button primary" href="../work/designing-inside-constraints.html">Designing inside constraints →</a>
+          <a class="button" href="../assets/Nandini-Chaudhary-Resume.pdf" download>Résumé ↓</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><span>© <span data-year>2026</span> Nandini Chaudhary</span><span>Independent exploration · Fictional sample</span></footer>
+</div>
+</body>
+</html>

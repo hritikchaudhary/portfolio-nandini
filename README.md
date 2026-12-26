@@ -18,7 +18,7 @@ The portfolio presents Nandini as a product manager whose work transfers across 
 This is a dependency-free static site:
 
 - Semantic HTML
-- One shared stylesheet: `assets/site.css`
+- Shared stylesheet `assets/site.css` plus `assets/explorations.css` on independent explorations
 - One deferred script: `assets/site.js`
 - Inline SVG diagrams generated or animated with local code
 - Vercel hosting configured by `vercel.json`
@@ -186,3 +186,47 @@ Domains:
 - Cloudflare records should remain DNS-only while Vercel verifies and manages the deployment certificate
 
 After pushing, confirm the new asset version and response headers on the live domain.
+
+## Independent product explorations
+
+These are stand-alone, direct-link pages. Keep them out of selected work,
+case navigation and sitemaps. **The repo and URLs are public. Noindex is
+not privacy protection.** Keep recruiter names, correspondence, confidential
+details and sensitive assets out of files, comments, filenames and git history.
+Use only approved public material. Get approval before publishing a real page.
+
+Copy the fictional example from the repository root, substituting a lowercase
+company and topic for the example slug.
+
+```sh
+cp explorations/loopfern-missed-connections.html explorations/company-topic.html
+python3 -m http.server 4173 --bind 127.0.0.1
+```
+
+Open `http://127.0.0.1:4173/explorations/company-topic.html` locally.
+Vercel clean URLs serve `/explorations/company-topic`. Keep both the robots
+meta tag and the route-specific X-Robots-Tag in vercel.json. Allow crawling
+so crawlers can read them. The Python server does not emulate Vercel headers.
+
+### Content schema
+
+HTML is the source of truth. Edit these slots directly, with no build or
+client-side rendering. The fictional app illustrates a public industry rule.
+It makes no claims about an existing product.
+
+| Slot | Required content |
+| --- | --- |
+| Head, brief and footer | Replace title, description, company, question and context. Clearly state independent exploration, no affiliation and no shipped work. Remove fictional labels only for a real subject. |
+| Evidence | Pair each observable product or business fact with a dated, descriptive link to a primary public source. Keep inference separate. |
+| Hypothesis | Name the customer, friction, plausible cause, assumptions and what would disprove them. |
+| Journey and proposal | Map the actual decision in an ordered list. Replace the ticket figure with a subject-specific wireframe or diagram. Show the failure path. A queue might need a triage view, a marketplace a two-sided handoff. |
+| Scope | Prioritize the smallest useful loop, explain what waits and why, and specify edge cases. |
+| Test | Define the comparison, population, denominator, guardrails and decision rule. Never invent baselines, targets or outcomes. |
+| Related work | Explain the connection to a verified case study and preserve the résumé download. |
+
+Reuse site.css and site.js. Keep exploration styles in assets/explorations.css.
+Scope a new figure under its own class, leaving the sample's ticket rules intact.
+Update the exploration stylesheet query version on all explorations when it changes.
+Include these pages in shared asset version bumps. Before sharing, run the
+verification checklist above, test both diagram states without JS and inspect
+the clean URL for noindex and the existing security headers on an approved preview.
