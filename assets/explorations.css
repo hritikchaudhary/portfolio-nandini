@@ -1,5 +1,4 @@
 /* Shared exploration layout. Portfolio typography, navigation and prose live in site.css. */
-.exploration main, .exploration a, .prototype input { scroll-margin-top: 88px }
 .exploration .kicker, .exploration .eyebrow { color: var(--teal) }
 .exploration { position: relative }
 .exploration .footer { color: var(--ink2); padding-bottom: calc(5rem + env(safe-area-inset-bottom)) }

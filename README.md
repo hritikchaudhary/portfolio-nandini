@@ -68,6 +68,12 @@ The homepage contains the positioning, selected work, evidence, experience, prod
 
 Experience remains directly available within the homepage flow.
 
+The homepage marks the current Work or Experience section as you scroll.
+Longer detail pages use the header rule to indicate reading progress.
+Contact actions on Home and About offer Copy email when the Clipboard API
+is available. The original email link works independently. If copying is
+blocked, the address appears for manual selection.
+
 ## Visual language
 
 The interface uses an editorial, evidence-led design language:
@@ -94,7 +100,10 @@ The pixel unicorn is an optional ambient interaction created in `assets/site.js`
 - It is keyboard accessible and nonessential.
 - Automatic movement is disabled for reduced-motion users.
 
-The pet must never obscure navigation, calls to action, or case-study content.
+The pet walks in the desktop margin. At widths up to 1160px and on
+explorations it walks below the footer text so it cannot cover controls.
+Dragging stays within the same area. Check that ordinary brand clicks still
+navigate home while the pet is hidden and that recall preserves scroll position.
 
 ## Résumé workflow
 
@@ -125,8 +134,8 @@ Confirm the result remains one page and verify that the website download link re
 HTML files append a query version to shared assets, for example:
 
 ```html
-<link rel="stylesheet" href="assets/site.css?v=10">
-<script src="assets/site.js?v=10" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=11">
+<script src="assets/site.js?v=11" defer></script>
 ```
 
 When changing CSS or JavaScript, increment the same version consistently in every HTML page. The 404 page loads CSS only. This avoids stale Safari and Vercel browser caches.
@@ -168,7 +177,9 @@ Also verify:
 - Connected line and station dots on iPhone Safari
 - Case-study animation visibility in Safari and Chrome
 - Résumé download
-- Keyboard navigation and reduced-motion behavior
+- Keyboard navigation and reduced-motion behavior, including a live preference change
+- Email copy success and clipboard denial on Home and About
+- Diagram labels at 320px and static diagram content with JavaScript disabled
 - Previous and next case-study links
 
 Headless Chrome on macOS enforces a roughly 500px minimum internal viewport even when a narrower screenshot width is requested. Use a real responsive browser mode or physical iPhone for final sub-500px validation.
