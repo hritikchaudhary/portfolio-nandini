@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>A reminder should never go out for an invoice that's already paid.</title>
+  <meta name="description" content="Nandini Chaudhary’s independent exploration of AI payment reminders and human approval, inspired by KeeMakr.">
+  <link rel="stylesheet" href="../assets/site.css?v=11">
+  <link rel="stylesheet" href="../assets/explorations.css?v=3">
+  <script src="../assets/site.js?v=11" defer></script>
+  <script src="../assets/reminder-queue.js?v=1" defer></script>
+</head>
+<body class="exploration">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <header class="site-head">
+    <a class="brand" href="../index.html">Nandini Chaudhary</a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../about.html">About</a>
+      <a class="resume" href="../assets/Nandini-Chaudhary-Resume.pdf" download>Résumé ↓</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="reminder-intro">
+      <p class="eyebrow">KeeMakr · Independent product exploration</p>
+      <h1>A reminder should never go out for an invoice that's <em>already paid.</em></h1>
+      <p class="intro">An independent exploration of the boundary between AI autonomy and human approval.</p>
+      <p class="disclosure">Nandini Chaudhary’s proposal. No affiliation with KeeMakr. Nothing shown here is an official feature or shipped work.</p>
+    </header>
+
+    <section class="queue" aria-labelledby="queue-title">
+      <header>
+        <h2 id="queue-title">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+            <path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/>
+          </svg>
+          Reminder queue
+        </h2>
+        <span>Simulation · Fictional data · No messages sent</span>
+      </header>
+      <fieldset class="scenarios" hidden>
+        <legend>Choose a scenario</legend>
+        <label><input type="radio" name="scenario" value="eligible" checked><span>01</span> Eligible</label>
+        <label><input type="radio" name="scenario" value="disputed"><span>02</span> Disputed</label>
+        <label><input type="radio" name="scenario" value="paid"><span>03</span> Paid in queue</label>
+      </fieldset>
+      <div class="queue-grid">
+        <div class="record">
+          <div class="invoice">
+            <div><span class="kicker">Invoice · LF-204</span><h3>Larkfold Press</h3></div>
+            <div><strong id="balance">$480</strong><span id="invoice-state">7 days overdue</span></div>
+          </div>
+          <span class="quick-decision" aria-hidden="true">Would send</span>
+          <div class="draft">
+            <h3 class="kicker">09:00 · AI draft · Approved template</h3>
+            <p>Hi Larkfold team, our records show $480 outstanding on invoice LF-204. Could you confirm when we can expect payment?</p>
+          </div>
+          <ul class="facts">
+            <li>Verified billing email · Opted in · Preferred channel</li>
+            <li>Within contact hours · Under frequency limit</li>
+            <li>No prior send across inboxes · No hardship flag</li>
+          </ul>
+        </div>
+        <div class="dispatch">
+          <h3 class="kicker">Dispatch decision · Fixed rules</h3>
+          <ol class="trace">
+            <li><time>09:00</time><div><strong>Draft staged</strong><span>$480 due · Unpaid · No dispute</span></div></li>
+            <li><time>09:04</time><div><strong id="event">No change reported</strong><span id="detail">Reminder waits in the queue.</span></div></li>
+            <li><time>09:05</time><div><strong>Eligibility rechecked</strong><span id="check">Ledger checked 09:05 · $480 unpaid</span></div></li>
+          </ol>
+          <div class="verdict" role="status" aria-atomic="true" data-action="send">
+            <strong>Would send</strong>
+            <p>All checks pass. Reserve the first reminder for LF-204 across all inboxes.</p>
+          </div>
+        </div>
+      </div>
+      <div class="switches" hidden>
+        <label><input type="checkbox" id="payment" role="switch">Payment received while queued</label>
+        <label><input type="checkbox" id="stale" role="switch">Ledger out of date</label>
+        <button type="button" class="replay"><span aria-hidden="true">↺</span> Replay</button>
+      </div>
+      <div class="static-decisions">
+        <h3>Other outcomes for the same draft</h3>
+        <p><strong>Hold.</strong> At 09:04 the customer disputes a line item. At 09:05 the ledger still shows $480 unpaid. Send the invoice and customer reply to a billing reviewer. Pause contact.</p>
+        <p><strong>Suppressed.</strong> Payment posts at 09:04. The 09:05 check finds a paid invoice with $0 due. Keep the original draft for audit only.</p>
+        <p><strong>Hold.</strong> If the last reliable balance is from 09:00 or the ledger is unavailable, the 09:05 check cannot authorize contact. Retry the check before any release.</p>
+      </div>
+    </section>
+    <p class="queue-caption">A valid draft can become unsafe in minutes. Only the final check authorizes contact.</p>
+
+    <section class="case-section">
+      <h2>Why KeeMakr?</h2>
+      <div class="prose">
+        <p><strong>Public context.</strong> KeeMakr presents Kee as an AI business operator working across existing tools with human supervision. Its homepage invites early access requests and shows overdue invoice follow-up as an example.</p>
+        <p><a href="https://www.keemakr.ai/">KeeMakr homepage</a> · Reviewed <time datetime="2026-12-26">26 Dec 2026</time></p>
+        <p><strong>My business hypothesis.</strong> For an owner who manages invoices across a ledger and two inboxes, the reason to pay for Kee is fewer manual checks. If finance still opens all three tools for every draft, the owner has bought another queue.</p>
+        <p>I’d ask an early access team to show me how they reconcile a late payment. Which record do they trust? What would they need to see before delegating the next batch to Kee?</p>
+      </div>
+    </section>
+    <section class="case-section">
+      <h2>Who can say yes?</h2>
+      <div class="prose">
+        <p><strong>The business approves the policy.</strong> My proposal assumes access to an authoritative ledger, current contact preferences and customer replies. A payment or dispute can arrive after drafting. I’d validate how quickly each source reflects changes before enabling any sends.</p>
+        <p><strong>AI prepares and explains.</strong> It fills an approved template and can flag a reply for review. It cannot authorize delivery or override a hold.</p>
+        <p><strong>Rules decide at dispatch.</strong> Recheck overdue status, payment and balance against the draft. Verify the recipient, permitted channel, consent, preferences, local time and frequency cap. A paid invoice or opt-out suppresses delivery. A changed amount, missing evidence or stale ledger puts it on hold.</p>
+        <p><strong>One invoice, one reminder.</strong> If two connected inboxes pick up LF-204, only one can reserve the same business, invoice and reminder step. If delivery is uncertain, reconcile it before retrying.</p>
+        <p><strong>People resolve exceptions.</strong> A dispute or hardship pauses contact. A reviewer gets the invoice, latest reply and reason for the hold. Resolving it triggers a fresh check. Approval alone can’t release a message.</p>
+      </div>
+    </section>
+    <section class="case-section">
+      <h2>First release</h2>
+      <div class="prose">
+        <p>Start with one first-overdue email, one approved template, one ledger and a review queue. Show the owner what Kee handled and why. Ask them to open only the exceptions. I’d test whether that earns permission to add a second workflow, such as following up on unanswered quotes.</p>
+        <p>Custom wording adds review work. Settlements and collections escalation change the customer relationship. Autonomous charges move money. Each needs separate authority and safeguards.</p>
+      </div>
+    </section>
+    <section class="case-section">
+      <h2>How I’d test it</h2>
+      <div class="prose">
+        <p><strong>Shadow mode.</strong> Run the proposed rules alongside current reminders without sending anything. Have reviewers reconcile disagreements against the ledger and replies as they stood at dispatch.</p>
+        <p><strong>Supervised pilot.</strong> Once unsafe decisions are resolved, randomly assign a small set of customers to the current process or reviewer-approved reminders. Compare the share of eligible invoices paid within seven days of eligibility and reviewer minutes per 100 cases.</p>
+        <p>Track incorrect and duplicate reminders, complaints, opt-outs and time to resolve escalations. These are proposed measures. I’d expand only if review time falls without worse payment or customer outcomes.</p>
+        <p><strong>Stop immediately</strong> if any reminder reaches a customer who already paid, has a dispute or is otherwise ineligible. Pause dispatch and investigate before resuming.</p>
+      </div>
+    </section>
+    <section class="case-section">
+      <h2>Related work</h2>
+      <div class="prose">
+        <p>I wrote requirements for a payment gateway and a consent management system. That work shaped the question I’d ask here. What must still be true at the instant the system acts?</p>
+        <div class="actions">
+          <a class="button primary" href="../work/designing-inside-constraints.html">Designing Inside Constraints →</a>
+          <a class="button" href="../assets/Nandini-Chaudhary-Resume.pdf" download>Résumé ↓</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><span>© <span data-year>2026</span> Nandini Chaudhary</span><span>Independent proposal · No affiliation with KeeMakr</span></footer>
+</div>
+</body>
+</html>

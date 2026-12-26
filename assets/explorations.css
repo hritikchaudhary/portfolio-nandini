@@ -70,3 +70,128 @@
   .journey li:not(:last-child)::before { width: 1px; height: 100%; top: 14px; left: 6px }
   .journey li::after { top: 8px }
 }
+
+/* Payment reminders. The staged message stays in place as the evidence changes. */
+.reminder-intro { padding: clamp(2.5rem, 5vw, 4rem) 0 2rem }
+.reminder-intro h1 {
+  max-width: 24ch;
+  margin: 1rem 0;
+  font-size: clamp(2.35rem, 5.8vw, 4.65rem);
+  line-height: 1.01;
+  letter-spacing: -.06em;
+  text-wrap: balance;
+}
+.reminder-intro em { font-family: Georgia, serif; font-weight: 400; color: var(--teal) }
+.reminder-intro .intro { max-width: 70ch }
+.reminder-intro .disclosure { margin-top: .65rem; text-wrap: pretty }
+.queue {
+  --inset: clamp(1rem, 3vw, 2rem);
+  background: var(--card);
+  border-radius: 18px;
+  border: 1px solid var(--rule);
+  box-shadow: 0 8px 24px #28201208, 0 2px 4px #28201205;
+  font-size: .92rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+.queue [hidden] { display: none }
+.queue header, .queue h2, .invoice, .switches, .switches label, .replay {
+  display: flex;
+  align-items: center;
+}
+.queue header, .invoice { flex-wrap: wrap; justify-content: space-between; gap: .4rem }
+.queue header { padding: 1.2rem var(--inset) 1rem }
+.queue h2 { font-size: 1.3rem; letter-spacing: -.04em; gap: .6rem }
+.queue svg { color: var(--teal) }
+.queue header span, .invoice div:last-child span, .trace span, .facts { font-size: .84rem; color: var(--ink2) }
+.queue .kicker { letter-spacing: .1em; font-size: .66rem }
+.scenarios {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.25fr;
+  margin: 0 var(--inset);
+  background: var(--paper2);
+  border: 0;
+  min-width: 0;
+  padding: 4px;
+  border-radius: 12px;
+}
+.scenarios legend, .scenarios input { position: absolute; clip-path: inset(50%); width: 1px; height: 1px }
+.scenarios label {
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; border-radius: 9px; min-height: 48px; color: var(--ink2);
+  font-size: clamp(.76rem, 2vw, .94rem); font-weight: 600; cursor: pointer;
+}
+.scenarios span { font: 600 .68rem/1.4 var(--mono) }
+.scenarios label:has(:checked) { color: white; background: var(--teal) }
+.scenarios label:has(:focus-visible), .switches input:focus-visible {
+  outline: 2px solid var(--ink); outline-offset: 2px;
+}
+.queue-grid { display: grid; padding: 1.4rem var(--inset); gap: 1.4rem }
+.invoice h3, .invoice strong { font-size: 1.35rem; letter-spacing: -.04em }
+.invoice div:last-child { margin-left: auto; text-align: right }
+.invoice strong, .trace span { display: block }
+.draft { margin: 1rem 0; padding: 1rem; border-radius: 10px; background: var(--paper); border: 1px solid var(--rule) }
+.draft p { margin-top: .5rem; line-height: 1.5 }
+.facts li { display: flex; gap: .5rem; margin-top: .35rem }
+.facts li::before { content: "✓"; color: var(--teal); font-weight: 700 }
+.dispatch { display: flex; flex-direction: column; border-top: 1px solid var(--rule); padding-top: 1.4rem }
+.trace { list-style: none; margin: 1rem 0 0 }
+.trace li { display: flex; gap: 1.6rem; padding-bottom: 1rem }
+.trace time { font: 600 .77rem/1.7 var(--mono); color: var(--ink2) }
+.trace li div { position: relative }
+.trace li div::before, .trace li:not(:last-child) div::after {
+  content: ""; position: absolute; left: -1.1rem; top: .4rem;
+  width: 9px; height: 9px; background: var(--card); border: 2px solid var(--teal); border-radius: 50%;
+}
+.trace li:not(:last-child) div::after {
+  width: 1px; height: calc(100% + 1rem - 9px); margin: 9px 0 0 4px; background: var(--teal); border: 0;
+}
+.trace li:last-child div::before { background: var(--teal) }
+.verdict { margin-top: auto; border-radius: 10px; background: var(--tint); color: #08574d; padding: .9rem 1rem }
+.verdict strong { font: 700 .81rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .09em }
+.verdict p { margin-top: .25rem; font-size: .88rem }
+.verdict[data-action="hold"] { background: #fff1d6; color: #744508 }
+.verdict[data-action="suppress"] { background: #213836; color: white }
+.switches, .static-decisions { padding: .7rem var(--inset); border-top: 1px solid var(--rule) }
+.switches { flex-wrap: wrap; column-gap: 1.6rem }
+.switches label, .replay { cursor: pointer; gap: .6rem; font-size: .87rem; min-height: 44px; font-weight: 600 }
+.switches input {
+  appearance: none; flex: none; width: 36px; height: 21px; border-radius: 20px;
+  background: #727979; margin: 0; padding: 3px; cursor: pointer;
+}
+.switches input::before { content: ""; display: block; width: 15px; height: 15px; background: white; border-radius: 50% }
+.switches input:checked { background: var(--teal) }
+.switches input:checked::before { transform: translateX(15px) }
+.replay { color: var(--teal); background: none; font-family: inherit; border: 0; padding: 0 }
+.replay span { font-size: 1.3rem }
+.static-decisions p { margin: .75rem 0 }
+.queue-caption { color: var(--ink2); font-size: .95rem; margin: 1rem 0 3rem; text-wrap: pretty }
+@media (min-width: 540px) {
+  .scenarios label { flex-direction: row; gap: .75rem }
+  .replay { margin-left: auto }
+}
+@media (min-width: 800px) {
+  .queue-grid { grid-template-columns: 1fr 1fr; gap: var(--inset); padding-block: 1.6rem }
+  .dispatch { padding: 0 0 0 var(--inset); border-top: none; border-left: 1px solid var(--rule) }
+}
+@media (hover:hover) {
+  .scenarios label:not(:has(:checked)):hover { background: #e4e2da; color: var(--ink) }
+  .replay:hover { text-decoration: underline; text-underline-offset: 3px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .switches input::before { transition: transform .16s ease-out }
+  .scenarios label, .switches input { transition: background-color .15s ease-out }
+}
+@media (forced-colors:active) {
+  .scenarios label:has(:checked), .verdict { outline: 2px solid Highlight }
+  .switches input { appearance: auto }
+  .switches input::before { display: none }
+}
+.quick-decision {
+  display: inline-block; margin-top: .65rem; padding: .35rem .6rem;
+  border-radius: 5px; background: var(--tint); color: #08574d;
+  font: 700 .7rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: .07em;
+}
+.quick-decision[data-action="hold"] { background: #fff1d6; color: #744508 }
+.quick-decision[data-action="suppress"] { background: #213836; color: white }
+@media (min-width: 800px) { .quick-decision { display: none } }
