@@ -36,9 +36,27 @@
     return ['send', 'All checks pass. Reserve the first reminder for LF-204 across all inboxes.'];
   }
 
-  function render() {
-    const now = { ...staged, current: !stale.checked, dispute: disputed.checked };
-    if (payment.checked) {
+  const replay = find('.replay');
+  const checkTitle = find('#check').previousElementSibling;
+  let timer;
+
+  function showDecision(action, label, reason) {
+    verdict.dataset.action = action;
+    find('.quick-decision').dataset.action = action;
+    find('.verdict strong').textContent = label;
+    find('.quick-decision').textContent = label;
+    find('.verdict p').textContent = reason;
+  }
+
+  // Replay the selected inputs without authorizing anything before the final check.
+  function render(step = 2) {
+    clearTimeout(timer);
+    const stagedOnly = step === 0;
+    const checking = step === 1;
+    const hasPayment = !stagedOnly && payment.checked;
+    const hasDispute = !stagedOnly && disputed.checked;
+    const now = { ...staged, current: stagedOnly || !stale.checked, dispute: hasDispute };
+    if (hasPayment) {
       now.due = 0;
       now.status = 'paid';
     }
@@ -46,21 +64,31 @@
       now.due = null;
       now.status = null;
     }
+    find('#balance').textContent = checking ? 'Checking…' : now.current ? '$' + now.due : 'Unknown';
+    find('#invoice-state').textContent = checking ? 'Awaiting ledger' : !now.current ? 'Balance unverified' :
+      hasDispute ? 'Disputed' : hasPayment ? 'Paid in full' : '7 days overdue';
+    find('#event').textContent = stagedOnly ? 'Waiting for updates' : hasDispute ? 'Customer disputes a charge' :
+      hasPayment ? 'Payment received' : 'No change reported';
+    find('#detail').textContent = hasDispute ? 'Reply flags a duplicate line item.' :
+      hasPayment ? '$480 received while queued.' : 'Reminder waits in the queue.';
+
+    if (step < 2) {
+      checkTitle.textContent = checking ? 'Rechecking eligibility…' : 'Eligibility check pending';
+      find('#check').textContent = 'Last verified 09:00 · $480 unpaid';
+      if (stagedOnly) {
+        showDecision('pending', 'Draft staged', '09:00 · The draft is ready. Delivery still needs a fresh check.');
+      } else {
+        showDecision('pending', 'Checking eligibility', '09:04 · ' + find('#event').textContent + '. Checking the ledger and contact rules.');
+      }
+      timer = setTimeout(() => render(step + 1), 1300);
+      return;
+    }
+
     const [action, reason] = authorize(now);
-    find('#balance').textContent = now.current ? '$' + now.due : 'Unknown';
-    find('#invoice-state').textContent = !now.current ? 'Balance unverified' :
-      now.dispute ? 'Disputed' : payment.checked ? 'Paid in full' : '7 days overdue';
-    find('#event').textContent = now.dispute ? 'Customer disputes a charge' :
-      payment.checked ? 'Payment received' : 'No change reported';
-    find('#detail').textContent = now.dispute ? 'Reply flags a duplicate line item.' :
-      payment.checked ? '$480 received while queued.' : 'Reminder waits in the queue.';
+    checkTitle.textContent = 'Eligibility rechecked';
     find('#check').textContent = !now.current ? 'Last verified 09:00 · Refresh failed' :
-      'Ledger checked 09:05 · ' + (payment.checked ? '$0 due · Paid' : '$480 unpaid');
-    verdict.dataset.action = action;
-    find('.quick-decision').dataset.action = action;
-    find('.verdict strong').textContent = {send:'Would send', hold:'Hold', suppress:'Suppressed'}[action];
-    find('.quick-decision').textContent = find('.verdict strong').textContent;
-    find('.verdict p').textContent = reason;
+      'Ledger checked 09:05 · ' + (hasPayment ? '$0 due · Paid' : '$480 unpaid');
+    showDecision(action, {send:'Would send', hold:'Hold', suppress:'Suppressed'}[action], reason);
   }
 
   queue.addEventListener('change', event => {
@@ -71,13 +99,8 @@
     }
     render();
   });
-  function reset() {
-    eligible.checked = true;
-    payment.checked = stale.checked = false;
-    render();
-  }
-  find('.replay').addEventListener('click', reset);
-  reset();
+  replay.addEventListener('click', () => render(0));
+  render();
   find('.static-decisions').hidden = true;
   find('.scenarios').hidden = find('.switches').hidden = false;
 })();
