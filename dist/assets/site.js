@@ -1,5 +1,19 @@
 'use strict';
 
+// The browser can cancel a cross-document transition on quick Back or reload.
+function watchNavigation(event) {
+  const transition = event.viewTransition;
+  if (!transition) return;
+  for (const phase of [transition.ready, transition.updateCallbackDone, transition.finished]) {
+    phase.catch(error => {
+      if (error.name !== 'AbortError' && error.name !== 'InvalidStateError') console.error(error);
+    });
+  }
+}
+watchNavigation({viewTransition: document.activeViewTransition});
+window.addEventListener('pageswap', watchNavigation);
+window.addEventListener('pagereveal', watchNavigation);
+
 /* HTML links and details are the baseline. Each enhancement is independent. */
 function setLayoutControls() {
   const modes = document.querySelector('.views');
