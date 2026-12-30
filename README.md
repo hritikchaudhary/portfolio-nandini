@@ -1,27 +1,12 @@
-# Nandini Chaudhary | Product Portfolio
+# Nandini Chaudhary · Product Manager
 
-**Product Manager · Discovery, zero-to-one delivery & AI-assisted workflows**
+[Portfolio](https://www.nandini.cc/) · [About](https://www.nandini.cc/about) · [Résumé](https://www.nandini.cc/assets/Nandini-Chaudhary-Resume.pdf)
 
-Nandini has 3+ years of experience across product management, research and startup work. She has owned product discovery and delivery in cybersecurity hiring and digital lending, and brings a research background in healthcare and bioinformatics to problems across industries. Her current startup work includes exploring and evaluating AI-assisted workflows.
+- [Fingular · Why turn down an approved loan?](https://www.nandini.cc/work/finding-the-real-problem)
+- [Hirelyst · What a résumé can’t show](https://www.nandini.cc/work/building-hirelyst)
+- [Polaris · Why did the AI say no?](https://www.nandini.cc/work/testing-the-editor)
+- [Fingular · What should a pause button stop?](https://www.nandini.cc/work/designing-inside-constraints)
 
-**[View the live portfolio →](https://www.nandini.cc/)** · [LinkedIn](https://www.linkedin.com/in/nandini-solanki/)
+The static site lives in dist/ and serves extensionless paths. Preview it locally with a clean-URL static server, for example `npx serve dist`. Production uses the settings in vercel.json. Only dist/ is public. CSS, scripts, fonts and artwork are local.
 
-### Selected work
-
-| Case study | Product capability |
-| --- | --- |
-| [Finding the real reason customers disappeared](https://www.nandini.cc/work/finding-the-real-problem) | Customer discovery, funnel investigation and roadmap decisions |
-| [Building skills-based hiring](https://www.nandini.cc/work/building-hirelyst) | Product vision, MVP scope, assessment design and go-to-market |
-| [Turning hard constraints into workable decisions](https://www.nandini.cc/work/designing-inside-constraints) | Requirements, policy, operations and cross-functional delivery |
-
-The portfolio is capability-led: relevant to B2B SaaS, AI products, consumer experiences, fintech and other domains. Case studies emphasize decisions and evidence rather than just visual polish.
-
----
-
-## About this repository
-
-A dependency-free, accessible portfolio built with semantic HTML, shared CSS and progressive enhancement. Hosted on Vercel.
-
-To preview locally, run `python3 -m http.server 4173` from the repository root and open `http://localhost:4173`.
-
-See the live portfolio for Nandini's work, background, contact information and downloadable résumé.
+The private portfolio résumé folder is excluded from Git. For a fresh checkout, restore the owner’s approved Nandini/resume folder into resume/ from the matching private release archive. Edit resume/resume.json, install resume/requirements.txt in a Python 3.10+ virtual environment, then run `python resume/build.py` and `python tools/verify.py`. Check the one-page download at reading size. Do not use older application résumés as public downloads.
