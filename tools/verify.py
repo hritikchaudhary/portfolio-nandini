@@ -12,7 +12,7 @@ if not source.exists():
     sys.exit('Restore the approved private resume/ folder as described in README.md for full verification.')
 CV = json.loads(source.read_text(encoding='utf-8'))
 PDF = PUBLIC / 'assets/Nandini-Chaudhary-Resume.pdf'
-HOME = 'https://www.nandini.cc/'
+HOME = 'https://nandini.cc/'
 PARTNER = 'https://hritik.cc/'
 APPROVED = {url for _, url in CV['links']}
 LEGACY_EXTERNAL = {
@@ -51,6 +51,8 @@ class Page(HTMLParser):
         self.mail = self.linkedin = False
         self.noindex = False
         self.canonicals = []
+        self.social_urls = []
+        self.social_images = []
         self.feed(src.read_text(encoding='utf-8'))
         self.close()
     def add_url(self, tag, field, url, attrs):
@@ -80,6 +82,10 @@ class Page(HTMLParser):
         if tag == 'title': self.title += 1
         if tag == 'meta' and a.get('name', '').lower() == 'robots' and 'noindex' in a.get('content', '').lower():
             self.noindex = True
+        if tag == 'meta' and a.get('property') == 'og:url':
+            self.social_urls.append(a.get('content', ''))
+        if tag == 'meta' and a.get('property') == 'og:image':
+            self.social_images.append(a.get('content', ''))
         if tag == 'link' and 'canonical' in a.get('rel', '').lower().split():
             self.canonicals.append(a.get('href', ''))
         if tag == 'img':
@@ -153,9 +159,11 @@ for path, page in docs.items():
     route = path.relative_to(PUBLIC).as_posix()
     route = '/' if route == 'index.html' else '/' + route[:-5]
     check(len(page.canonicals) == 1, f'{path.relative_to(PUBLIC)} needs one canonical URL')
+    check(page.social_urls == page.canonicals, f'Shared URL should match the canonical URL on {route}')
+    check(page.social_images == [HOME + 'social.jpg'], f'Wrong social preview URL on {route}')
     for canonical in page.canonicals:
         bits = urlsplit(canonical)
-        check(bits.scheme == 'https' and bits.netloc == 'www.nandini.cc' and bits.path == route and not bits.query and not bits.fragment, f'Canonical URL must be absolute HTTPS for {route}: {canonical}')
+        check(bits.scheme == 'https' and bits.netloc == urlsplit(HOME).netloc and bits.path == route and not bits.query and not bits.fragment, f'Canonical URL must be absolute HTTPS for {route}: {canonical}')
 
 # Every local reference, including in legacy resources and unlisted pages, must resolve.
 for src, target, fragment in links:
@@ -171,7 +179,7 @@ if index in docs:
     check(PARTNER in home_text, 'Homepage must link to Hritik portfolio')
     covers = set(re.findall(r'<a class="project [^"]+" href="(/work/[^"]+)"',home_text))
     check(covers == {'/'+path[:-5] for path in EXPECTED if path.startswith('work/')}, 'Four distinct covers required in Work')
-    check((PUBLIC/'social.jpg').read_bytes()[:2] == bytes([255,216]) and 'https://www.nandini.cc/social.jpg' in home_text, 'Missing social image')
+    check((PUBLIC/'social.jpg').read_bytes()[:2] == bytes([255,216]) and HOME + 'social.jpg' in home_text, 'Missing social image')
     check(len(set(target for source,target,_ in links if source == index and target.parent == PUBLIC/'work')) >= 4, 'Homepage must link to all four work pages')
 # Preserve reachability for portfolio pages while keeping exploration exercises unlisted.
 reached = {index}
@@ -194,6 +202,9 @@ robots = PUBLIC/'robots.txt'
 sitemap = PUBLIC/'sitemap.xml'
 check(robots.is_file(), 'Missing robots.txt')
 check(sitemap.is_file(), 'Missing sitemap.xml')
+if robots.is_file():
+    sitemap_lines = [s for s in robots.read_text().splitlines() if s.lower().startswith('sitemap:')]
+    check(sitemap_lines == ['Sitemap: ' + HOME + 'sitemap.xml'], 'Advertise the canonical sitemap in robots.txt')
 if sitemap.is_file():
     try:
         root = ElementTree.parse(sitemap).getroot()

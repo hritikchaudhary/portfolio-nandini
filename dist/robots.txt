@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.nandini.cc/sitemap.xml
+Sitemap: https://nandini.cc/sitemap.xml

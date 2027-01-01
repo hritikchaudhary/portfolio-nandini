@@ -1,11 +1,11 @@
 # Nandini Chaudhary · Product Manager
 
-[Portfolio](https://www.nandini.cc/) · [About](https://www.nandini.cc/about) · [Résumé](https://www.nandini.cc/assets/Nandini-Chaudhary-Resume.pdf)
+[Portfolio](https://nandini.cc/) · [About](https://nandini.cc/about) · [Résumé](https://nandini.cc/assets/Nandini-Chaudhary-Resume.pdf)
 
-- [Fingular · Why turn down an approved loan?](https://www.nandini.cc/work/finding-the-real-problem)
-- [Hirelyst · What a résumé can’t show](https://www.nandini.cc/work/building-hirelyst)
-- [Polaris · Why did the AI say no?](https://www.nandini.cc/work/testing-the-editor)
-- [Fingular · What should a pause button stop?](https://www.nandini.cc/work/designing-inside-constraints)
+- [Fingular · Why turn down an approved loan?](https://nandini.cc/work/finding-the-real-problem)
+- [Hirelyst · What a résumé can’t show](https://nandini.cc/work/building-hirelyst)
+- [Polaris · Why did the AI say no?](https://nandini.cc/work/testing-the-editor)
+- [Fingular · What should a pause button stop?](https://nandini.cc/work/designing-inside-constraints)
 
 The static site lives in dist/ and serves extensionless paths. Preview it locally with a clean-URL static server, for example `npx serve dist`. Production uses the settings in vercel.json. Only dist/ is public. CSS, scripts, fonts and artwork are local.
 
